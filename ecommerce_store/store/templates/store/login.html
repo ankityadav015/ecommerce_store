@@ -1,0 +1,26 @@
+{% extends "store/base.html" %}
+
+{% block title %}Log in — Wavelength Audio{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <div class="form-panel">
+      <span class="eyebrow">Welcome back</span>
+      <h1>Log in</h1>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-block">Log in</button>
+      </form>
+
+      <p class="sub" style="margin-top:18px;">No account yet? <a href="{% url 'store:register' %}" style="color: var(--accent);">Register</a></p>
+    </div>
+  </div>
+{% endblock %}

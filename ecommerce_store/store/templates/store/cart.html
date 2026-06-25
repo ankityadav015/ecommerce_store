@@ -1,0 +1,67 @@
+{% extends "store/base.html" %}
+
+{% block title %}Your cart — Wavelength Audio{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <span class="eyebrow" style="display:block; margin-top:40px;">Cart</span>
+    <h1>Your bag</h1>
+
+    {% if cart|length > 0 %}
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart %}
+            <tr>
+              <td>
+                <div class="cart-line-item">
+                  <div class="swatch">
+                    {% if item.product.image %}
+                      <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    {% endif %}
+                  </div>
+                  <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                </div>
+              </td>
+              <td>${{ item.price }}</td>
+              <td>
+                <form class="qty-inline" method="post" action="{% url 'store:cart_update' item.product.id %}">
+                  {% csrf_token %}
+                  <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}">
+                  <button type="submit" class="btn ghost" style="padding:6px 10px;">Update</button>
+                </form>
+              </td>
+              <td>${{ item.subtotal }}</td>
+              <td>
+                <form method="post" action="{% url 'store:cart_remove' item.product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn danger" style="padding:6px 10px;">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <span>Total</span>
+        <span class="total">${{ cart.get_total_price }}</span>
+        <a href="{% url 'store:checkout' %}" class="btn">Proceed to checkout</a>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="eyebrow">Empty</span>
+        <h2>Your cart has nothing in it yet.</h2>
+        <p><a href="{% url 'store:home' %}" style="color: var(--accent);">Browse the catalog →</a></p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

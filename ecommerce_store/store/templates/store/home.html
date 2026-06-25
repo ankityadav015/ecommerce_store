@@ -1,0 +1,63 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Wavelength Audio — Hi-fi gear that just sounds right{% endblock %}
+
+{% block content %}
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Curated · Bench-tested · In stock</span>
+      <h1>Sound equipment chosen by people who actually listen.</h1>
+      <p>Turntables, amps, headphones and speakers — each one auditioned before it goes on the shelf. No filler, no fashion gear, just the components worth owning.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="filter-row">
+      <a href="{% url 'store:home' %}" class="chip {% if not active_category %}active{% endif %}">All</a>
+      {% for category in categories %}
+        <a href="?category={{ category.slug }}" class="chip {% if active_category.slug == category.slug %}active{% endif %}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+
+    {% if query %}
+      <p style="color: var(--ink-muted); margin-top:18px; font-family: var(--font-mono); font-size:0.85rem;">
+        Results for "{{ query }}" — <a href="{% url 'store:home' %}" style="color: var(--accent);">clear search</a>
+      </p>
+    {% endif %}
+
+    {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+          <a href="{{ product.get_absolute_url }}" class="product-card">
+            <div class="thumb">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+              {% else %}
+                <span class="placeholder">NO IMAGE</span>
+              {% endif %}
+              {% if product.category %}<span class="tag-corner">{{ product.category.name }}</span>{% endif %}
+            </div>
+            <div class="body">
+              <h3>{{ product.name }}</h3>
+              {% if product.in_stock %}
+                <span class="stock-flag in">● In stock</span>
+              {% else %}
+                <span class="stock-flag out">● Sold out</span>
+              {% endif %}
+              <div class="price">${{ product.price }}</div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="eyebrow">Nothing here</span>
+        <h2>No products match this view.</h2>
+        <p>Try a different category or clear your search.</p>
+      </div>
+    {% endif %}
+  </div>
+
+{% endblock %}

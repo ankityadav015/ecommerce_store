@@ -1,0 +1,47 @@
+[
+  {"model": "store.category", "pk": 1, "fields": {"name": "Turntables", "slug": "turntables"}},
+  {"model": "store.category", "pk": 2, "fields": {"name": "Headphones", "slug": "headphones"}},
+  {"model": "store.category", "pk": 3, "fields": {"name": "Amplifiers", "slug": "amplifiers"}},
+  {"model": "store.category", "pk": 4, "fields": {"name": "Speakers", "slug": "speakers"}},
+
+  {"model": "store.product", "pk": 1, "fields": {
+    "category": 1, "name": "Halcyon T2 Turntable", "slug": "halcyon-t2-turntable",
+    "description": "Belt-driven turntable with a hand-balanced tonearm and walnut plinth. Built for vinyl that deserves to be heard properly.",
+    "price": "429.00", "stock": 8, "is_active": true, "created_at": "2026-01-10T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 2, "fields": {
+    "category": 2, "name": "Driftwood Open-Back Headphones", "slug": "driftwood-open-back-headphones",
+    "description": "Open-back design with hand-finished maple ear cups. Wide, airy soundstage for critical listening sessions.",
+    "price": "249.00", "stock": 14, "is_active": true, "created_at": "2026-01-12T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 3, "fields": {
+    "category": 3, "name": "Current 40 Integrated Amp", "slug": "current-40-integrated-amp",
+    "description": "40W per channel class A/B amplifier with a discrete analog volume stage. No DSP, no shortcuts.",
+    "price": "899.00", "stock": 5, "is_active": true, "created_at": "2026-01-14T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 4, "fields": {
+    "category": 4, "name": "Lowland Bookshelf Speakers (Pair)", "slug": "lowland-bookshelf-speakers-pair",
+    "description": "Two-way bookshelf monitors with a silk dome tweeter. Compact footprint, full-range presence.",
+    "price": "549.00", "stock": 6, "is_active": true, "created_at": "2026-01-15T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 5, "fields": {
+    "category": 2, "name": "Fieldnote Closed-Back Headphones", "slug": "fieldnote-closed-back-headphones",
+    "description": "Closed-back over-ears for studio tracking and noisy commutes. Tight bass, isolated from the outside world.",
+    "price": "189.00", "stock": 0, "is_active": true, "created_at": "2026-01-16T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 6, "fields": {
+    "category": 1, "name": "Halcyon T1 Entry Turntable", "slug": "halcyon-t1-entry-turntable",
+    "description": "A simplified version of the T2 with a fixed counterweight and pre-aligned cartridge. Built for first-time vinyl listeners.",
+    "price": "229.00", "stock": 11, "is_active": true, "created_at": "2026-01-18T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 7, "fields": {
+    "category": 3, "name": "Current 15 Headphone Amp/DAC", "slug": "current-15-headphone-amp-dac",
+    "description": "Desktop headphone amplifier with a built-in DAC. Drives high-impedance cans without breaking a sweat.",
+    "price": "279.00", "stock": 9, "is_active": true, "created_at": "2026-01-20T10:00:00Z"
+  }},
+  {"model": "store.product", "pk": 8, "fields": {
+    "category": 4, "name": "Lowland Floorstanding Towers (Pair)", "slug": "lowland-floorstanding-towers-pair",
+    "description": "Three-way floorstanding towers with dual 6.5\" woofers. The centerpiece of a serious listening room.",
+    "price": "1399.00", "stock": 3, "is_active": true, "created_at": "2026-01-22T10:00:00Z"
+  }}
+]

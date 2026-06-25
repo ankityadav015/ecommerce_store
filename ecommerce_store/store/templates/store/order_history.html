@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+
+{% block title %}My orders — Wavelength Audio{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <span class="eyebrow" style="display:block; margin-top:40px;">Account</span>
+    <h1>Order history</h1>
+
+    {% if orders %}
+      {% for order in orders %}
+        <div class="order-card">
+          <div class="head">
+            <span>Order #{{ order.id }} — {{ order.created_at|date:"M d, Y" }}</span>
+            <span>{{ order.get_status_display }}</span>
+          </div>
+          {% for item in order.items.all %}
+            <div class="item-row">
+              <span>{{ item.product.name|default:"Discontinued item" }} × {{ item.quantity }}</span>
+              <span>${{ item.subtotal }}</span>
+            </div>
+          {% endfor %}
+          <div class="item-row" style="border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-family: var(--font-mono); color: var(--accent);">
+            <span>Total</span>
+            <span>${{ order.total_price }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <span class="eyebrow">Nothing yet</span>
+        <h2>You haven't placed any orders.</h2>
+        <p><a href="{% url 'store:home' %}" style="color: var(--accent);">Browse the catalog →</a></p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
