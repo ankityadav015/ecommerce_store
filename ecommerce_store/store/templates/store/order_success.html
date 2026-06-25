@@ -1,0 +1,31 @@
+{% extends "store/base.html" %}
+
+{% block title %}Order confirmed — Wavelength Audio{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <div class="success-panel">
+      <div class="check">✓</div>
+      <span class="eyebrow">Order #{{ order.id }}</span>
+      <h1>Thanks, {{ order.full_name }}. Your order is confirmed.</h1>
+      <p style="color: var(--ink-muted);">A confirmation has been recorded for {{ order.email }}. Here's what's on its way:</p>
+
+      <div class="order-card" style="text-align:left; margin-top:24px;">
+        {% for item in order.items.all %}
+          <div class="item-row">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>${{ item.subtotal }}</span>
+          </div>
+        {% endfor %}
+        <div class="item-row" style="border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-family: var(--font-mono); color: var(--accent);">
+          <span>Total</span>
+          <span>${{ order.total_price }}</span>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;">
+        <a href="{% url 'store:home' %}" class="btn">Continue shopping</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
